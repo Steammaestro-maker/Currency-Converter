@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Конвертер валют</title>
+  <meta name="description" content="Минималистичный конвертер валют с избранными валютами. Курсы: Exchange Rate API.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💱%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1 class="title">Конвертер валют</h1>
+      <button class="toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Тёмная тема">
+        <span class="knob"></span>
+      </button>
+    </header>
+
+    <div class="banner" id="banner" role="alert" hidden>
+      <span id="bannerText"></span>
+      <button type="button" id="retryBtn">Повторить</button>
+    </div>
+
+    <section class="card" aria-label="Конвертер">
+      <div class="field">
+        <label class="label" for="amount">Сумма</label>
+        <input class="input" id="amount" type="text" inputmode="decimal" autocomplete="off" value="100">
+        <p class="hint" id="amountHint" hidden>Введите число больше нуля</p>
+      </div>
+
+      <div class="row">
+        <div class="field grow">
+          <span class="label">Из</span>
+          <div class="select-box" id="fromBox">
+            <div class="cur-text"><span class="code" id="fromCode">USD</span><span class="name" id="fromName">Доллар США</span></div>
+            <select id="fromSelect" aria-label="Валюта «из»"></select>
+            <button class="star" id="fromStar" type="button"></button>
+          </div>
+        </div>
+        <button class="swap" id="swapBtn" type="button" aria-label="Поменять валюты местами">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4"/></svg>
+        </button>
+        <div class="field grow">
+          <span class="label">В</span>
+          <div class="select-box" id="toBox">
+            <div class="cur-text"><span class="code" id="toCode">KGS</span><span class="name" id="toName">Сом</span></div>
+            <select id="toSelect" aria-label="Валюта «в»"></select>
+            <button class="star" id="toStar" type="button"></button>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="result" aria-live="polite">
+        <p class="result-label" id="resultLabel">100 USD =</p>
+        <p class="result-value" id="resultValue">…</p>
+        <p class="rate" id="rateLine">&nbsp;</p>
+        <p class="updated" id="updatedLine">Загрузка курсов…</p>
+      </div>
+    </section>
+
+    <section class="favorites" aria-label="Избранные валюты">
+      <h2 class="fav-title">Избранные валюты</h2>
+      <div class="chips" id="chips"></div>
+    </section>
+
+    <section class="list" aria-label="Курсы избранных валют">
+      <p class="list-caption" id="listCaption">Курс к USD</p>
+      <ul class="rows" id="favList"></ul>
+      <p class="empty" id="favEmpty" hidden>Нажмите на звёздочку рядом с валютой, чтобы добавить её в избранное.</p>
+    </section>
+
+    <footer class="footer">
+      <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates by Exchange Rate API</a>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
