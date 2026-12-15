@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | 🌐 Сайт | https://steammaestro-maker.github.io/Currency-Converter/ |
-| 💻 Исходный код | https://github.com/Steammaestro-maker/Currency-Converter |
+| 🎚️ Презентация | https://docs.google.com/presentation/d/1uGLWD0BjLrd3EUqY7LAtvGJbrEOZPiFaJ1YKhQvX-WM/edit?usp=sharing |
 | 🎨 Дизайн (Figma) | https://www.figma.com/design/bqDnytN83Y61daPBXkmU48 |
 
 > Ссылки на сайт и репозиторий актуальны после публикации на GitHub Pages (см. раздел «Деплой»).
